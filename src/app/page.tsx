@@ -19,6 +19,7 @@ import Footer from '@/components/Footer';
 export default function Home() {
   const [activeRole, setActiveRole] = useState<'gov' | 'business' | 'overview'>('business');
   const [isAuthGateOpen, setIsAuthGateOpen] = useState(false);
+  const [hasLoggedIn, setHasLoggedIn] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -69,6 +70,17 @@ export default function Home() {
             document.getElementById(role === 'business' ? 'business-dashboard' : 'government')?.scrollIntoView({ behavior: 'smooth' });
           }} 
           currentRole={activeRole}
+        />
+      )}
+
+      {/* Initial Login Gate */}
+      {!hasLoggedIn && (
+        <AuthGate 
+          onSelectRole={(role) => {
+            setActiveRole(role);
+            setHasLoggedIn(true);
+          }} 
+          currentRole={null}
         />
       )}
     </div>
