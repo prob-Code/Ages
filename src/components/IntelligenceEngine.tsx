@@ -11,7 +11,7 @@ interface NodeDetail {
   throughput: string;
   latency: string;
   status: string;
-  icon: any;
+  icon: React.ElementType;
   color: string;
   border: string;
   description: string;
@@ -331,7 +331,7 @@ export default function IntelligenceEngine() {
 
             {/* Igor Pro Wave Command Console Log */}
             <div className="bg-[#F8FAFC] border border-gray-200 rounded-xl p-3.5 font-mono text-[11px] text-slate-600 shadow-inner">
-              <div className="text-slate-500 mb-1">// Igor Pro Wave Command Line Output</div>
+              <div className="text-slate-500 mb-1">{'//'} Igor Pro Wave Command Line Output</div>
               <div className="text-[#0056D2]">
                 &gt; DisplayWave( {selectedNode.id.toUpperCase()}_WAVE_01, mode=Fourier_FFT, res=1024 )
               </div>

@@ -17,7 +17,7 @@ import Vision from '@/components/Vision';
 import Footer from '@/components/Footer';
 
 export default function Home() {
-  const [activeRole, setActiveRole] = useState<'business' | 'government'>('business');
+  const [activeRole, setActiveRole] = useState<'gov' | 'business' | 'overview'>('business');
   const [isAuthGateOpen, setIsAuthGateOpen] = useState(false);
 
   return (
@@ -42,10 +42,14 @@ export default function Home() {
         <IntelligenceEngine />
         
         {/* Interactive Dashboards depending on role */}
-        {activeRole === 'business' ? (
-          <BusinessDashboard />
-        ) : (
-          <GovernmentDashboard />
+        {activeRole === 'business' && <BusinessDashboard />}
+        {activeRole === 'gov' && <GovernmentDashboard />}
+        {activeRole === 'overview' && (
+          <>
+            <BusinessDashboard />
+            <div className="h-12 bg-[#F8FAFC]" />
+            <GovernmentDashboard />
+          </>
         )}
         
         {/* Simulators & Vision */}

@@ -9,33 +9,21 @@ export default function PolicySimulation() {
   const [subsidy, setSubsidy] = useState(20);
   
   const [isSimulating, setIsSimulating] = useState(false);
-  const [metrics, setMetrics] = useState({
-    tradeVolume: 0,
-    revenue: 0,
-    msmeAccess: 0,
-    risk: 'Medium'
-  });
 
-  const calculateMetrics = () => {
-    const vol = (25 - tariff) * 0.8 + subsidy * 0.4 - strictness * 1.5;
-    const rev = tariff * 1.2 - subsidy * 0.5;
-    const msme = Math.min(95, Math.max(10, Math.round(35 + subsidy * 1.2 - strictness * 4 - tariff * 0.5)));
-    
-    let riskLvl = 'Medium';
-    if (strictness < 2 && subsidy > 30) riskLvl = 'High';
-    else if (strictness >= 4 && tariff > 15) riskLvl = 'Low';
+  const vol = (25 - tariff) * 0.8 + subsidy * 0.4 - strictness * 1.5;
+  const rev = tariff * 1.2 - subsidy * 0.5;
+  const msme = Math.min(95, Math.max(10, Math.round(35 + subsidy * 1.2 - strictness * 4 - tariff * 0.5)));
+  
+  let riskLvl = 'Medium';
+  if (strictness < 2 && subsidy > 30) riskLvl = 'High';
+  else if (strictness >= 4 && tariff > 15) riskLvl = 'Low';
 
-    setMetrics({
-      tradeVolume: Number(vol.toFixed(1)),
-      revenue: Number(rev.toFixed(1)),
-      msmeAccess: msme,
-      risk: riskLvl
-    });
+  const metrics = {
+    tradeVolume: Number(vol.toFixed(1)),
+    revenue: Number(rev.toFixed(1)),
+    msmeAccess: msme,
+    risk: riskLvl
   };
-
-  useEffect(() => {
-    calculateMetrics();
-  }, [tariff, strictness, subsidy]);
 
   const handleSimulate = () => {
     setIsSimulating(true);

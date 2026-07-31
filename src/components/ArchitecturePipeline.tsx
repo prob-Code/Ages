@@ -261,7 +261,7 @@ export default function ArchitecturePipeline() {
             {/* Active Agent Log Output (7 cols) */}
             <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5 font-mono text-xs">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
-                <span className="text-emerald-700 font-bold uppercase">{selectedAgent.name} // LIVE REASONING LOG</span>
+                <span className="text-emerald-700 font-bold uppercase">{selectedAgent.name} {'//'} LIVE REASONING LOG</span>
                 <span className="text-[10px] text-slate-500">STATUS: {selectedAgent.status}</span>
               </div>
 

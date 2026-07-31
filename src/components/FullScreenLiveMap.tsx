@@ -41,7 +41,8 @@ export default function FullScreenLiveMap({ isOpen, onClose, context = 'business
   const [mounted, setMounted] = useState(false);
   
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const [kpis, setKpis] = useState({
